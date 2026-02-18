@@ -1,1 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaz - Conectividade e Soluções em TI | Natal/RN</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9fafb;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo h1 {
+            color: #0a1e8c;
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: #ff6b00;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #0a1e8c;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0a1e8c 0%, #1e3a8a 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #ff6b00;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e05e00;
+        }
+
+        /* Seções */
+        .section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #0a1e8c;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        /* Sobre */
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .sobre-texto p {
+            margin-bottom: 20px;
+            color: #4b5563;
+        }
+
+        .dados-empresa {
+            background-color: #f3f4f6;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid #ff6b00;
+        }
+
+        .dados-empresa p {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            border-bottom: 1px dashed #d1d5db;
+            padding-bottom: 10px;
+        }
+        .dados-empresa p:last-child {
+            border-bottom: none;
+        }
+        .dados-empresa strong {
+            color: #0a1e8c;
+        }
+
+        /* Serviços */
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .servico-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e5e7eb;
+        }
+
+        .servico-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .servico-card i {
+            font-size: 2.5rem;
+            color: #ff6b00;
+            margin-bottom: 20px;
+        }
+
+        .servico-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #0a1e8c;
+        }
+
+        .cnae {
+            background-color: #f3f4f6;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 15px;
+            color: #4b5563;
+        }
+
+        /* Localização / Contato */
+        .localizacao-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .info-contato p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .info-contato i {
+            color: #ff6b00;
+            width: 30px;
+        }
+
+        .mapa iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            border-radius: 12px;
+        }
+
+        /* Política de Privacidade (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #111827;
+            color: #e5e7eb;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .sobre-grid, .localizacao-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <h1>Zaz<span>.</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#localizacao">Localização</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Conectividade que transforma</h2>
+            <p>Há mais de 16 anos levando internet de qualidade e soluções em TI para Natal e região.</p>
+            <a href="#contato" class="btn">Fale com a gente</a>
+        </div>
+    </section>
+
+    <section id="sobre" class="section">
+        <div class="container">
+            <h2 class="section-title">Quem Somos</h2>
+            <div class="sobre-grid">
+                <div class="sobre-texto">
+                    <p>A <strong>Zaz</strong> é uma empresa potiguar com mais de 16 anos de história, especializada em conectividade e soluções tecnológicas. Fundada em 2009, somos uma microempresa ágil e comprometida com a excelência, atuando como provedora de acesso às redes de comunicações e oferecendo um portfólio completo de serviços de TI.</p>
+                    <p>Localizados no coração de Lagoa Nova, em Natal, nosso time liderado pelo sócio-administrador Karllos Ivan Freire da Silva trabalha diariamente para conectar pessoas e negócios com qualidade e confiança.</p>
+                    <p>Optantes pelo Simples Nacional, prezamos pela transparência e pelo relacionamento duradouro com nossos clientes.</p>
+                </div>
+                <div class="dados-empresa">
+                    <p><strong>CNPJ:</strong> 11.158.226/0001-31</p>
+                    <p><strong>Razão Social:</strong> Zaz Natal LTDA</p>
+                    <p><strong>Nome Fantasia:</strong> Zaz</p>
+                    <p><strong>Data de Abertura:</strong> 04/09/2009 (16 anos, 5 meses e 14 dias)</p>
+                    <p><strong>Porte:</strong> Micro Empresa | <strong>Simples Nacional:</strong> Sim</p>
+                    <p><strong>Capital Social:</strong> R$ 200.000,00</p>
+                    <p><strong>Situação:</strong> <span style="color: green; font-weight: bold;">Ativa</span></p>
+                    <p><strong>Responsável:</strong> Karllos Ivan Freire da Silva (Sócio-Administrador)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="section" style="background-color: #f3f4f6;">
+        <div class="container">
+            <h2 class="section-title">Nossos Serviços</h2>
+            <p style="text-align: center; margin-bottom: 40px;">Atuamos com autorização e registro nos seguintes CNAES:</p>
+            <div class="servicos-grid">
+                <div class="servico-card">
+                    <i class="fas fa-wifi"></i>
+                    <h3>Provedor de Acesso</h3>
+                    <p>Conexão à internet de alta velocidade para residências e empresas. Provedor de acesso às redes de comunicações.</p>
+                    <span class="cnae">CNAE: 61.90-6-01</span>
+                </div>
+                <div class="servico-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Portais e Conteúdo</h3>
+                    <p>Desenvolvimento e gestão de portais, provedores de conteúdo e outros serviços de informação na internet.</p>
+                    <span class="cnae">CNAE: 63.19-4-00</span>
+                </div>
+                <div class="servico-card">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Varejo de Informática</h3>
+                    <p>Comércio especializado de equipamentos e suprimentos de informática, hardware e periféricos.</p>
+                    <span class="cnae">CNAE: 47.51-2-01</span>
+                </div>
+                <div class="servico-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Telefonia & Comunicação</h3>
+                    <p>Venda de equipamentos de telefonia e comunicação, além de serviços de comunicação multimídia (SCM).</p>
+                    <span class="cnae">CNAE: 47.52-1-00 e 61.10-8-03</span>
+                </div>
+                <div class="servico-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>Reparos e Manutenção</h3>
+                    <p>Assistência técnica especializada em reparação e manutenção de computadores e periféricos.</p>
+                    <span class="cnae">CNAE: 95.11-8-00</span>
+                </div>
+                <div class="servico-card">
+                    <i class="fas fa-tv"></i>
+                    <h3>TV por Assinatura</h3>
+                    <p>Operamos como operadoras de televisão por assinatura por cabo, levando entretenimento de qualidade.</p>
+                    <span class="cnae">CNAE: 61.41-8-00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="localizacao" class="section">
+        <div class="container">
+            <h2 class="section-title">Onde Estamos</h2>
+            <div class="localizacao-grid">
+                <div class="info-contato" id="contato">
+                    <h3 style="color: #0a1e8c; margin-bottom: 20px;">Informações de Contato</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> <strong>Endereço:</strong> Rua Romualdo Galvão, 2109 - Sala 203, 204 e 205, Lagoa Nova, Natal/RN - CEP: 59056-165</p>
+                    <p><i class="fas fa-phone-alt"></i> <strong>Telefones:</strong> (84) 3234-XXXX / (84) 3201-XXXX</p>
+                    <p><i class="fas fa-envelope"></i> <strong>E-mail:</strong> contato@zaz.com.br (exemplo)</p>
+                    <p><i class="fas fa-clock"></i> <strong>Horário de funcionamento:</strong> Seg a Sex, 8h às 18h</p>
+                    <p style="margin-top: 30px;"><strong>Para correspondência:</strong><br>
+                    Zaz Natal LTDA | Rua Romualdo Galvão 2109, Salas 203-205, Lagoa Nova, Natal - RN, 59056-165</p>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Rua+Romualdo+Galvao+2109+Natal" target="_blank" class="btn" style="margin-top: 20px; padding: 12px 25px; font-size: 1rem;">Abrir no Google Maps</a>
+                </div>
+                <div class="mapa">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3969.099307624653!2d-35.20718712500324!3d-5.828891857617691!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x7b2ff76e7f7b8c1%3A0x9b6c3b3b3b3b3b3b!2sR.%20Romualdo%20Galv%C3%A3o%2C%202109%20-%20Lagoa%20Nova%2C%20Natal%20-%20RN%2C%2059056-165!5e0!3m2!1spt-BR!2sbr!4v1699999999999!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#home">Início</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#localizacao">Localização</a>
+                <a href="#" id="open-politica">Política de Privacidade</a>
+            </div>
+            <p>© 2025 Zaz Natal LTDA - CNPJ: 11.158.226/0001-31 | Todos os direitos reservados.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; color: #9ca3af;">Micro Empresa | Optante pelo Simples Nacional</p>
+        </div>
+    </footer>
+
+    <!-- Modal Política de Privacidade -->
+    <div id="modal-politica" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 style="color: #0a1e8c; margin-bottom: 20px;">Política de Privacidade</h2>
+            <p>A <strong>Zaz Natal LTDA</strong>, inscrita no CNPJ sob nº 11.158.226/0001-31, valoriza a privacidade e a segurança dos dados de seus clientes e visitantes.</p>
+            <h3 style="margin: 20px 0 10px;">Coleta de Dados</h3>
+            <p>Coletamos informações pessoais fornecidas voluntariamente por você ao entrar em contato conosco via formulários, e-mail ou telefone, como nome, e-mail e telefone. Estas informações são usadas apenas para responder às suas solicitações e melhorar nossos serviços.</p>
+            <h3 style="margin: 20px 0 10px;">Cookies</h3>
+            <p>Este site pode utilizar cookies para melhorar a experiência do usuário. Você pode desabilitar os cookies nas configurações do seu navegador.</p>
+            <h3 style="margin: 20px 0 10px;">Compartilhamento</h3>
+            <p>Não compartilhamos suas informações com terceiros, exceto quando exigido por lei.</p>
+            <h3 style="margin: 20px 0 10px;">Direitos do Usuário</h3>
+            <p>Você pode solicitar a correção ou exclusão de seus dados entrando em contato conosco através dos canais oficiais.</p>
+            <p style="margin-top: 20px;"><em>Esta política é válida a partir de 2025.</em></p>
+        </div>
+    </div>
+
+    <script>
+        // Modal de Política de Privacidade
+        const modal = document.getElementById('modal-politica');
+        const btn = document.getElementById('open-politica');
+        const span = document.getElementsByClassName('close')[0];
+
+        btn.onclick = function(e) {
+            e.preventDefault();
+            modal.style.display = 'flex';
+        }
+
+        span.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Scroll suave para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
